@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ميزان الحجم — تحليل السوق</title>
+<title>volume-analysis</title>
 </head>
 <body>
 <style>
@@ -112,8 +112,10 @@ window.__VA_INSTALL_FETCH(window);
         }
       } catch (e) { window.__vaLoaderErrs.push('onetikGuard: ' + e); }
       try {
+        // Keep the app's native redraw cadence so big volume bars and small
+        // inner bars refresh on the same ticks as the candlesticks (no 8s lag).
         var _vaInt0 = iw.setInterval;
-        iw.setInterval = function (f, ms) { return _vaInt0.call(iw, f, ms === 4000 ? 8000 : ms); };
+        iw.setInterval = function (f, ms) { return _vaInt0.call(iw, f, ms); };
       } catch (e) {}
       ev(res[1], 'jquery');
       ev(res[2], 'jquery-ui');
